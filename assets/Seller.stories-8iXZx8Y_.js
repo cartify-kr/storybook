@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e,r,i,a;function o(){return(o=n((()=>{t={id:`merchant`,title:`셀러센터 PC/입점과 상품/상품 등록`,component:()=>null},e={name:`상품 정보 입력`},r={name:`새 상품 작성`},i={name:`신고값 오류 확인`},a=[`Product`,`Blank`,`Error`]})))()}o();export{r as Blank,i as Error,e as Product,a as __namedExportsOrder,t as default};
