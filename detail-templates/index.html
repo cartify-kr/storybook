@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세페이지 템플릿 10종 · CARTIFY 셀러센터</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{--muted:#5f6168;--line:#e8e9ed;color:#17181b;letter-spacing:-.03em;line-height:1.58;overflow-wrap:anywhere;word-break:keep-all;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif}a{font-weight:650;text-decoration:none;color:inherit}
+nav,main,footer{width:min(1152px,92%);margin:auto}
+header,section{border-bottom:1px solid var(--line)}
+nav,footer,.head{display:flex;justify-content:space-between;align-items:center;gap:12px}nav{height:72px}
+.logo{display:flex;align-items:center;gap:6px;font-size:21px;letter-spacing:-1px;font-weight:900}
+.open{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;font-size:14px;background:#1e1f22;color:white;border-radius:12px}
+.open:hover{background:#3b3c42}section{padding:48px 0}.head{flex-wrap:wrap;align-items:end;margin-bottom:24px}
+h1,h2{font-size:clamp(25px,3.5vw,38px);letter-spacing:-.052em;line-height:1.26}h2{font-size:clamp(23px,3vw,30px)}p{color:var(--muted);margin-top:10px}small{color:#b23b06;font-weight:750;font-size:14px;display:block;margin-bottom:10px}
+fieldset{display:flex;gap:4px;min-width:0;padding:4px;margin:0;background:#f2f3f5;border:none;border-radius:14px}label{cursor:pointer;flex:auto;position:relative}label span{font-size:14px;color:#51535a;display:block;line-height:40px;font-weight:600;text-align:center;padding:0 16px;border-radius:10px}input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}input:checked+span{background:white;box-shadow:0 1px 4px #2222;color:#16171a}input:focus-visible+span,a:focus-visible,video:focus-visible{outline:3px solid #1266df;outline-offset:2px}
+.tiles,.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}figure a{display:block;border-radius:12px;overflow:hidden;background:#f5f5f6;box-shadow:0 0 0 1px #15161a0d}figure a:hover{box-shadow:0 0 0 2px #ec4a0c}.tile{position:relative;aspect-ratio:4/5}.tile img{display:block;position:absolute;width:523.076923%;max-width:none;top:var(--y);left:var(--x)}
+figcaption{font-size:15px;font-weight:700;margin-top:11px}
+.demo{display:grid;grid-template-columns:1.8fr 1fr;gap:5%;align-items:center}video{width:100%;border-radius:16px;display:block;box-shadow:0 4px 24px #1620370d;border:1px solid var(--line)}ol{padding-left:20px;line-height:1.68}li{padding:4px 0}li::marker{color:#be4007;font-weight:800}.link{font-size:15px;color:#b43804;display:inline-block;padding:10px 0}
+.phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:865px;margin:32px auto 0;gap:30px}.phones img{display:block;width:100%;height:auto}.phones figcaption p{font-size:14px;font-weight:400;margin-top:4px}footer{padding:25px 0 46px;flex-wrap:wrap;font-size:14px;color:#555761}footer a{padding:10px 0;color:#242529}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.demo{grid-template-columns:auto;gap:22px}.demo article{grid-row:1}.phones{gap:16px}}
+@media(max-width:610px){nav{height:62px}.logo{font-size:18px;gap:4px}.open{font-size:13px;gap:5px;padding:8px 11px}section{padding:32px 0}p,li{font-size:15px}.head{gap:18px;margin-bottom:18px}fieldset{width:100%}label span{padding:0 4px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.tile+figcaption{font-size:14px;margin-top:8px}.phones{grid-template-columns:1fr;gap:32px}.phones a{max-width:292px;margin:auto}.phones figcaption{text-align:center}.phones figcaption p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="../seller/" aria-label="CARTIFY 셀러센터"><svg viewBox="0 0 32 34" width="25" height="28" fill="none" aria-hidden="true"><path d="M10 10V8a6 6 0 1 1 12 0v2" stroke="#ff5100" stroke-width="3.4"/><path d="M2 8h28l-2 22q0 3-3 3H7q-3 0-3-3Z" fill="#ff5100"/><path d="M21 17a6 6 0 1 0 0 7" stroke="white" stroke-width="3.5"/></svg>CARTIFY</a><a class="open" href="../seller/?v=detail-design-1#html">상세페이지 만들기 <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<section><div class="head"><div><small>셀러센터 &nbsp; / &nbsp; HTML 상세페이지</small><h1>상품 상세페이지 템플릿 10종</h1><p>같은 코트로 구성을 비교하거나, 다른 상품으로 바뀐 모습을 확인하세요.</p></div>
+<fieldset aria-label="템플릿에 보여줄 상품"><label><input type="radio" name="mode" value="assortment" checked><span>다양한 상품</span></label><label><input type="radio" name="mode" value="coat"><span>같은 코트</span></label></fieldset></div>
+<div class="tiles"><figure><a class="tile" href="assortment.png" style="--x:-3.8461538461538463%;--y:-3.076923076923077%" aria-label="패션 매거진 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>패션 매거진</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-107.6923076923077%;--y:-3.076923076923077%" aria-label="팝 콜라주 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>팝 콜라주</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-211.53846153846155%;--y:-3.076923076923077%" aria-label="상세 정보 가이드 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>상세 정보 가이드</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-315.38461538461536%;--y:-3.076923076923077%" aria-label="와인 부티크 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>와인 부티크</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-419.2307692307692%;--y:-3.076923076923077%" aria-label="테크 포커스 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>테크 포커스</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-3.8461538461538463%;--y:-106.15384615384616%" aria-label="세이지 스튜디오 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>세이지 스튜디오</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-107.6923076923077%;--y:-106.15384615384616%" aria-label="빈티지 티켓 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>빈티지 티켓</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-211.53846153846155%;--y:-106.15384615384616%" aria-label="풀 포토 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>풀 포토</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-315.38461538461536%;--y:-106.15384615384616%" aria-label="코발트 트랙 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>코발트 트랙</figcaption></figure><figure><a class="tile" href="assortment.png" style="--x:-419.2307692307692%;--y:-106.15384615384616%" aria-label="선물 카드 포함 10종 크게 보기"><img src="assortment.png" alt=""></a><figcaption>선물 카드</figcaption></figure></div></section>
+<section class="demo">
+<video controls muted playsinline preload="metadata" poster="desktop.png" src="reuse.mp4" aria-label="코트를 꾸민 두 장짜리 상세페이지를 가방으로 옮기는 과정, 무음"></video>
+<article><small>PC 편집 화면 · 28초</small><h2>코트에 쓴 디자인을<br>가방에도 그대로</h2>
+<ol><li>템플릿을 고르고 사진과 문구를 배치하세요. <b>상품 연결</b>에서 바뀔 항목을 선택합니다.</li><li><b>내 템플릿 저장</b>에서 한 장 또는 전체를 저장하세요. 한 상품에 최대 5장까지 쓸 수 있어요.</li><li>다른 상품을 골라 <b>내 템플릿</b>에서 불러오세요. 직접 쓴 내용과 올린 사진은 그대로 남습니다.</li><li>내용을 확인하고 <b>스토어에 반영</b>을 누르면 고객 화면에서 볼 수 있어요.</li></ol>
+<a class="link" href="../seller/?v=detail-design-1#html">직접 꾸미기 ↗</a>
+</article></section>
+<section><small>Android 14 에뮬레이터 · Chrome</small><h2>휴대폰 화면에서 확인한 결과</h2><p>각 화면을 누르면 실제 캡처를 크게 볼 수 있습니다.</p>
+<div class="phones"><figure><a href="preview.png"><img loading="lazy" src="preview.png" alt="코트로 미리 본 상세페이지"></a><figcaption>01 &nbsp; 디자인 미리보기<p>PC와 모바일 배치를 나눠서 확인합니다.</p></figcaption></figure>
+<figure><a href="shop.png"><img loading="lazy" src="shop.png" alt="숄더백 상세에 반영된 새 대표 사진과 이름"></a><figcaption>02 &nbsp; 다른 상품에 적용<p>가방 이름과 사진이 바뀌고 기획전 제목은 유지됩니다.</p></figcaption></figure>
+<figure><a href="psd.png"><img loading="lazy" src="psd.png" alt="포토샵 파일의 원본과 문구를 바꾼 화면 비교"></a><figcaption>03 &nbsp; PSD 문구 편집<p>원본 옆에서 제목을 ‘겨울 패딩 컬렉션’으로 바꿨습니다.</p></figcaption></figure></div></section>
+<section><h2>작업 전에 확인하세요</h2>
+<p><b>저장 범위</b> &nbsp; 이 시안은 같은 브라우저와 스토어에서 저장한 템플릿을 불러옵니다. 브라우저 데이터를 지우면 작업도 사라집니다. 완성한 페이지는 HTML로 내려받을 수 있습니다.</p>
+<p><b>PSD 불러오기</b> &nbsp; RGB 8비트 PSD를 파일당 50MB, 1,200만 화소, 레이어 150개까지 지원합니다. 복잡한 효과는 합성 화면을 활용하고, 합쳐진 문구는 문자 인식으로 읽습니다. 원본 글꼴과 줄바꿈이 달라질 수 있어 반영 전 비교해 주세요.</p></section>
+</main>
+<footer><a href="../detail-checks/">이미지 변환 결과 보기 ↗</a><a href="../store/?v=detail-design-1#product/11">고객 스토어에서 코트 보기 ↗</a></footer>
+<script>
+const inputs=document.querySelectorAll('input[name=mode]')
+function show(){
+ const file=document.querySelector('input[name=mode]:checked').value+'.png'
+ for(const a of document.querySelectorAll('.tile')){a.href=file;a.firstElementChild.src=file}
+}
+for(const el of inputs)el.addEventListener('change',show)
+show()
+</script></body></html>
