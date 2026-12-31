@@ -1,0 +1,425 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>상세페이지 변환 결과 · CARTIFY</title><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --brand: #ff5600;
+  --ink: #1c1d20;
+  --line: #e8e9eb;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+body,
+h1,
+h2,
+h3,
+figure,
+p {
+  margin: 0;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+nav,
+main {
+  max-width: 960px;
+  padding: 0 30px;
+  margin: auto;
+}
+nav,
+.bar,
+nav div,
+.buttons,
+.pick,
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+nav {
+  height: 74px;
+  gap: 6px;
+  font-size: 14px;
+}
+a {
+  font-weight: 650;
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+details.item[open] summary {
+  color: #b74107;
+}
+.logo {
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -1.1px;
+  font-weight: 950;
+  gap: 8px;
+}
+.logo span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  background: var(--brand);
+  color: white;
+  font-size: 22px;
+  border-radius: 5px;
+  padding-bottom: 4px;
+}
+.logo span:before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 6px;
+  top: -5px;
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  left: 5px;
+}
+.go {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  padding: 12px 19px;
+  border-radius: 13px;
+  font-weight: 690;
+}
+.go:hover {
+  background: #3d4045;
+  color: white;
+}
+main {
+  padding-top: 55px;
+}
+small {
+  font-size: 14px;
+  color: #676b74;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 50px);
+  letter-spacing: -0.056em;
+  line-height: 1.23;
+  margin: 12px 0 16px;
+}
+.intro {
+  font-size: 19px;
+  max-width: 660px;
+  color: #515660;
+}
+.summary {
+  margin: 32px 0 14px;
+  background: #f5f6f7;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 25px 22px;
+  font-size: 14px;
+}
+.summary div {
+  padding: 0 13px;
+}
+.summary b {
+  display: block;
+  font-size: clamp(24px, 3.3vw, 33px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.summary small,
+.note {
+  color: #666974;
+  font-size: 13px;
+}
+section {
+  margin: 58px 0;
+}
+h2 {
+  font-size: 28px;
+  letter-spacing: -0.045em;
+  margin-bottom: 7px;
+}
+p {
+  color: #535966;
+  margin: 6px 0 13px;
+}
+.bar {
+  max-width: 610px;
+  margin: 22px auto 8px;
+  font-size: 14px;
+}
+#slider {
+  --pos: 50%;
+  position: relative;
+  max-width: 610px;
+  margin: auto;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #f6f5f3;
+}
+#slider img {
+  display: block;
+  width: 100%;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 0 0 var(--pos));
+}
+#slider i {
+  position: absolute;
+  height: 100%;
+  width: 3px;
+  background: #fff;
+  top: 0;
+  left: var(--pos);
+  transform: translateX(-50%);
+  box-shadow: 0 0 4px #0004;
+}
+#slider i:after {
+  content: '↔';
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: bold 26px/45px Arial;
+  text-align: center;
+  color: white;
+  width: 45px;
+  height: 45px;
+  background: var(--brand);
+  border-radius: 50%;
+  box-shadow: 0 2px 10px #0002;
+}
+#slider input {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#slider:focus-within {
+  outline: 3px solid #3367cb;
+  outline-offset: 4px;
+}
+.buttons,
+.pick {
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.buttons a {
+  padding: 12px 16px;
+  border-radius: 13px;
+  background: #f2f3f5;
+  font-size: 14px;
+}
+.buttons + .note {
+  text-align: center;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 98px) 26px;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.row small,
+.row strong {
+  display: block;
+}
+.row b,
+.row span:not(:first-child) {
+  text-align: center;
+}
+.row span,
+.row small {
+  font-size: 14px;
+  color: #656b75;
+}
+.item .row {
+  padding: 18px 0;
+}
+.item .row:after {
+  content: '+';
+  color: #6b7078;
+  font-size: 22px;
+  text-align: center;
+}
+.item[open] .row:after {
+  content: '−';
+}
+.item {
+  border-bottom: 1px solid var(--line);
+}
+.labels {
+  padding: 12px 0;
+  margin-top: 22px;
+  border-bottom: 1px solid #bbbfc7;
+}
+article,
+.method {
+  background: #f7f8f9;
+  border-radius: 17px;
+  padding: 22px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+article a,
+.method a {
+  color: #9e3908;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.method {
+  padding: 26px;
+  margin-top: 20px;
+}
+h3 {
+  margin: 24px 0 0;
+  font-size: 17px;
+}
+h3:first-child {
+  margin-top: 0;
+}
+.method p:last-child {
+  margin-bottom: 0;
+}
+ol {
+  padding-left: 22px;
+  margin-top: 20px;
+}
+li {
+  padding-left: 5px;
+  margin-bottom: 9px;
+}
+section .go {
+  margin-top: 12px;
+}
+footer {
+  font-size: 13px;
+  color: #626975;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+}
+select {
+  font: inherit;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #babec7;
+  max-width: 100%;
+  padding: 12px;
+}
+.pair {
+  display: flex;
+  align-items: start;
+  max-height: 80vh;
+  overflow: auto;
+  background: #ddd;
+  gap: 2px;
+}
+.pair img {
+  width: calc(50% - 1px);
+  display: block;
+}
+#compare .bar {
+  max-width: 100%;
+}
+@media (max-width: 680px) {
+  nav,
+  main {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+  nav {
+    height: 64px;
+  }
+  nav div a:first-child {
+    display: none;
+  }
+  nav .go {
+    font-size: 13px;
+    padding: 10px 13px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  main {
+    padding-top: 34px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 19px 4px;
+    padding: 18px 12px;
+    border-radius: 18px;
+    margin: 21px 0 12px;
+  }
+  .summary div {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .summary small {
+    font-size: 12px;
+  }
+  section {
+    margin: 38px 0;
+  }
+  h2 {
+    font-size: 23px;
+  }
+  p,
+  ol {
+    font-size: 15px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) repeat(2, 47px) 32px 14px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .row span,
+  .row small {
+    font-size: 12px;
+  }
+  .item .row {
+    padding: 12px 0;
+  }
+  article,
+  .method {
+    padding: 16px;
+  }
+  .buttons a {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item summary,
+  a {
+    transition: color 0.15s;
+  }
+}
+</style><header><nav><a class="logo" href="../seller/#html"><span>c</span> CARTIFY</a><div><a href="../store/#product/11">고객 스토어 ↗</a><a class="go" href="../seller/#html">직접 변환하기 ↗</a></div></nav></header><main><small>셀러센터 &nbsp;/&nbsp; HTML 상세페이지</small><h1>원본과 얼마나 비슷할까요?</h1><p class="intro">쇼핑몰 6곳의 상세 이미지 9장을 변환했습니다. 판매자가 문구를 고치기 전에 내려받은 HTML을 다시 열어 원본과 대조했습니다.</p><div class="summary"><div>PC 유사도<b>0.923</b><small>본문 너비 860px</small></div><div>모바일 유사도<b>0.901</b><small>본문 너비 375px</small></div><div>문구 일치<b>39 / 40</b><small>미리 고른 문구 기준</small></div><div>편집 가능한 줄<b>260 / 360</b><small>원본 유지 100줄</small></div></div><p class="note">유사도는 1에 가까울수록 화면 구조가 비슷하다는 뜻입니다. 글자 정확도나 픽셀 일치율을 나타내지 않습니다.</p><section><h2>셀러센터 예시 이미지</h2><p>손잡이를 움직여 원본과 변환본을 겹쳐 보세요. 아래 측정에 사용한 외부 상품은 판매처 원본 링크로 제공합니다.</p><div class="bar"><b>원본</b><b>HTML 변환 결과</b></div><div id="slider"><img src="../shop-preview/winter-detail.png" alt="변환 전 코트 예시"><img class="cover" src="./after.png" alt="변환한 코트 상세"><i></i><input type="range" aria-label="원본이 보이는 비율" value="50" min="0" max="100" oninput="this.parentElement.style.setProperty(&quot;--pos&quot;,this.value+&quot;%&quot;)"></div><div class="buttons"><a href="coat.html">HTML 문서 열기 ↗</a><a href="coat.html" download>HTML 내려받기 ↓</a><a href="edit.mp4">편집 시연 보기 ▶</a></div><p class="note">자동 인식 직후의 문서입니다. 하단의 상품 코드에서 숫자 0과 영문 O처럼 모양이 비슷한 글자를 대조할 수 있습니다.</p></section><section><h2>상품별 결과</h2><p>상품을 눌러 판독 결과와 원본 출처를 확인하세요.</p><div class="labels row"><span>상품</span><span>PC</span><span>모바일</span><span>문구</span></div><details class="item"><summary><div class="row"><div><small>락앤락몰</small><strong>바로한끼 간편조리 용기 1500ml</strong></div><b>0.829</b><b>0.795</b><b>5/5</b></div></summary><article><strong>32줄 편집 가능 · 0줄 원본 유지 · 0곳 판독 보류</strong><p>제품 정보와 주의사항은 편집할 수 있습니다. 작은 글자가 촘촘해 글꼴과 자간의 차이가 가장 큽니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 35.3 · 모바일 30.0 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://locknlock2.cdn-nhncommerce.com/data/editor/goods/LNG481_info.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://m.locknlockmall.com/goods/goods_view.php?goodsNo=69759">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>YES24</small><strong>먹는 식물 도감</strong></div><b>0.911</b><b>0.885</b><b>5/5</b></div></summary><article><strong>21줄 편집 가능 · 24줄 원본 유지 · 615곳 판독 보류</strong><p>책 표지 안쪽의 작은 인쇄 문자와 삽화는 원본 유지가 많습니다. 판독 보류 후보가 가장 많은 이미지입니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 47.6 · 모바일 39.1 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://image.yes24.com/momo/TopCate6915/MidCate002/691419826.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://www.yes24.com/product/goods/189184335">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>라운드랩</small><strong>1025 독도 토너 200ml</strong></div><b>0.897</b><b>0.882</b><b>5/5</b></div></summary><article><strong>75줄 편집 가능 · 13줄 원본 유지 · 8곳 판독 보류</strong><p>사용법 그림과 작은 정보표를 포함합니다. 줄 간격, 표 머리글과 단위를 직접 대조해 주세요.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 49.0 · 모바일 44.7 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://gi.esmplus.com/roundlab/DOKDO/DT200/DT200_3.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://roundlab.co.kr/product/1025-%EB%8F%85%EB%8F%84-%ED%86%A0%EB%84%88-200ml/22">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>락앤락몰</small><strong>메트로 투웨이 텀블러 355ml</strong></div><b>0.967</b><b>0.947</b><b>4/5</b></div></summary><article><strong>18줄 편집 가능 · 41줄 원본 유지 · 8곳 판독 보류</strong><p>선별 문구에서 한 건이 달랐습니다. 첫 단어 뒤의 ‘텀블러’를 ‘팀블러’로 읽었습니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 38.8 · 모바일 35.8 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://locknlock2.cdn-nhncommerce.com/data/editor/goods/metrotwoway_detail1.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://www.locknlockmall.com/goods/goods_view.php?goodsNo=69607">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>락앤락몰</small><strong>올 뉴 음식물 쓰레기냉장고 3L</strong></div><b>0.973</b><b>0.918</b><b>2/2</b></div></summary><article><strong>4줄 편집 가능 · 0줄 원본 유지 · 1곳 판독 보류</strong><p>연녹색 배경과 부품 그림이 넓습니다. 문구가 4줄인 사례입니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 26.6 · 모바일 28.9 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://locknlock2.cdn-nhncommerce.com/data/editor/goods/NEJT216_point1.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://m.locknlockmall.com/goods/goods_view.php?goodsNo=69970">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>푸드장</small><strong>포천식 이동 꽃갈비 소개</strong></div><b>0.891</b><b>0.878</b><b>5/5</b></div></summary><article><strong>73줄 편집 가능 · 11줄 원본 유지 · 0곳 판독 보류</strong><p>포천식 이동 꽃갈비 소개 이미지입니다. 긴 화면에서 사진과 비교표 사이에 있는 글자를 확인해 주세요.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 41.6 · 모바일 40.6 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://www.foodjang.com/New/01/SO096/SO096_01.jpg">원본 이미지 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>락앤락몰</small><strong>김치통 직사각 원핸들 5L</strong></div><b>0.931</b><b>0.927</b><b>3/3</b></div></summary><article><strong>4줄 편집 가능 · 2줄 원본 유지 · 6곳 판독 보류</strong><p>배경과 대비가 낮은 회색 글자가 있습니다. 인식한 6줄 중 2줄은 원본으로 남겼습니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 30.7 · 모바일 27.9 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://locknlock2.cdn-nhncommerce.com/data/editor/goods/2012kimchi_main.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://www.locknlockmall.com/goods/goods_view.php?goodsNo=3229">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>아트뮤</small><strong>PD 3.2 140W AVS GaN 디스플레이 초고속 충전기 GL410</strong></div><b>0.925</b><b>0.894</b><b>5/5</b></div></summary><article><strong>27줄 편집 가능 · 9줄 원본 유지 · 0곳 판독 보류</strong><p>한글과 영문이 섞인 규격표가 있습니다. 숫자와 치수선 옆 작은 글자의 단위는 확인이 필요합니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 35.2 · 모바일 32.6 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://img.artmu.co.kr/products/gl410_03_03.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://artmu.co.kr/product/detail.html?product_no=3439&amp;cate_no=7&amp;display_group=2">판매처 ↗</a></article></details><details class="item"><summary><div class="row"><div><small>안다르</small><strong>에어로코튼 스탠다드핏 롱슬리브</strong></div><b>0.987</b><b>0.984</b><b>5/5</b></div></summary><article><strong>6줄 편집 가능 · 0줄 원본 유지 · 0곳 판독 보류</strong><p>사진과 치수선이 넓습니다. 전체 구조는 가장 비슷하지만 글자 상자 안에서는 차이가 큽니다.</p><p>글자 영역의 평균 색 차이 &nbsp; PC 57.7 · 모바일 48.6 <small>0~255 기준</small></p><a target="_blank" rel="noreferrer" href="https://cdn.andar-publish.com/assets/images/%EB%A1%B1%EC%8A%AC%EB%A6%AC%EB%B8%8C_1795399972537.jpg">원본 이미지 ↗</a> · <a target="_blank" rel="noreferrer" href="https://andar.co.kr/product/detail.html?product_no=8734">판매처 ↗</a></article></details></section><section><h2>측정 기준과 한계</h2><div class="method"><h3>화면 구조</h3><p>PC 1,280px 화면에서 860px, 모바일 375px 화면에서 375px로 표시한 이미지 영역을 비교했습니다. 제목과 펼쳐 읽는 본문은 제외했습니다. 원본을 같은 크기로 조정한 뒤 FFmpeg로 회색조 구조 유사도(SSIM)를 계산하고 상품별 점수를 같은 비중으로 평균 냈습니다. <a href="https://ffmpeg.org/ffmpeg-filters.html#ssim">측정 도구 ↗</a></p><h3>편집할 수 있는 글자</h3><p>사진이나 원본으로 남은 부분이 넓으면 전체 점수가 높을 수 있습니다. 편집 가능한 글자 상자 안에서 RGB 값의 평균 절대 차이는 PC 40.3, 모바일 36.5입니다. 0은 동일하고 최대 255입니다. 글꼴은 원본에 가까운 기기 글꼴로 그립니다.</p><h3>인식 결과</h3><p>미리 정한 문구 40개를 글자 순서대로 비교했습니다. 공백과 문장부호는 제외하고 영문은 소문자로 통일했습니다. 전체 본문을 대조한 수치는 아닙니다. 판독을 보류한 후보 638곳에는 삽화나 무늬처럼 글자가 아닌 부분도 포함될 수 있습니다. 이 중 615곳이 도서 한 장에서 나왔습니다.</p><h3>내보내기 전 확인</h3><p>상품 코드, 금액, 용량, 주의 문구를 원본과 대조해 주세요. 사진 위 인쇄나 복잡한 배경은 일부 이미지로 유지됩니다. [원본 유지]를 누르면 직접 편집 가능한 글자로 바꿀 수 있습니다. 작은 글자는 상세 하단의 [텍스트로 읽기]에서 크게 볼 수 있습니다.</p></div></section><section><h2>직접 변환해 보기</h2><ol><li>셀러센터에서 [예시 이미지로 체험]을 누르거나 상세 이미지를 최대 5장 선택하세요.</li><li>[나란히]에서 원본을 대조하고 문구를 눌러 수정하세요. 모바일에서는 위치와 크기를 따로 바꿀 수 있습니다.</li><li>하단의 확인란을 체크하면 HTML을 내려받거나 같은 브라우저의 고객 스토어에 반영할 수 있습니다.</li></ol><p>첫 변환에서 약 30MB의 인식 도구를 받습니다. 상세 이미지는 현재 기기에서 처리합니다. 시안의 저장 범위는 현재 브라우저입니다.</p><a class="go" href="../seller/#html">셀러센터 열기 ↗</a></section><footer>CARTIFY &nbsp; / &nbsp; 상세 이미지 검증 &nbsp; · &nbsp; 2026.12.31</footer></main></html>

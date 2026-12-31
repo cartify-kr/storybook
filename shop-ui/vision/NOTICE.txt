@@ -1,0 +1,16 @@
+PaddleOCR PP-OCRv5 mobile, Copyright PaddlePaddle Authors, Apache License 2.0
+https://github.com/PaddlePaddle/PaddleOCR
+See PaddleOCR-LICENSE.txt for the license.
+
+det.onnx (renamed inference.onnx, unchanged)
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d
+
+rec.onnx and dict.txt (unchanged Monkt ONNX conversion and character dictionary)
+https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec
+https://huggingface.co/monkt/paddleocr-onnx/tree/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/korean
+
+ONNX Runtime Web 1.22.0, Copyright Microsoft Corporation, MIT License
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs and ort-wasm-simd-threaded.wasm
+from https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz
+See ONNXRuntime-LICENSE.txt and ThirdPartyNotices.txt.
