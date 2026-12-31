@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>주문 목록 전후 비교 | CARTIFY 셀러센터</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: white;
+        color: #1d1d1f;
+        font:
+          16px/1.68 -apple-system,
+          BlinkMacSystemFont,
+          'Apple SD Gothic Neo',
+          'Malgun Gothic',
+          system-ui,
+          sans-serif;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        letter-spacing: -0.018em;
+      }
+      a {
+        color: #1558b4;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #1363c9;
+        outline-offset: 4px;
+      }
+      header {
+        border-bottom: 1px solid #e7e8eb;
+      }
+      header div,
+      main {
+        width: min(1136px, 92%);
+        margin: auto;
+      }
+      header div {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header b {
+        letter-spacing: -0.03em;
+      }
+      header b:before {
+        content: '';
+        display: inline-block;
+        background: #ff4800;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      header a {
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 650;
+        color: white;
+        background: #1d1d1f;
+        padding: 11px 16px;
+        border-radius: 10px;
+      }
+      header a:hover {
+        background: #39393a;
+      }
+      main {
+        padding: 46px 0 96px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        letter-spacing: -0.045em;
+        line-height: 1.3;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 44px);
+      }
+      h2 {
+        font-size: clamp(22px, 3vw, 29px);
+        margin-bottom: 12px;
+      }
+      p {
+        max-width: 770px;
+        margin: 8px 0;
+        color: #50545c;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 24px 0 6px;
+      }
+      section {
+        padding: 36px 0;
+        border-bottom: 1px solid #e7e8eb;
+      }
+      small,
+      figcaption {
+        color: #545860;
+        font-size: 14px;
+      }
+      figcaption {
+        margin-bottom: 8px;
+      }
+      figcaption b {
+        color: #1d1d1f;
+        font-size: 16px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 20px;
+      }
+      .pair img,
+      video {
+        border-radius: 10px;
+        border: 1px solid #dee0e3;
+        width: 100%;
+        display: block;
+        margin: 0 auto;
+      }
+      .mobile {
+        max-width: 800px;
+      }
+      .mobile img {
+        max-width: 375px;
+      }
+      figure a {
+        display: block;
+      }
+      fieldset {
+        padding: 0;
+        margin: 20px 0 0;
+        display: flex;
+        border: 0;
+        background: #f0f1f3;
+        width: max-content;
+        border-radius: 12px;
+        max-width: 100%;
+        gap: 2px;
+        padding: 4px;
+      }
+      label {
+        cursor: pointer;
+        font-weight: 600;
+        position: relative;
+        font-size: 15px;
+        padding: 10px 19px;
+        border-radius: 9px;
+        color: #525761;
+      }
+      label:has(:checked) {
+        background: white;
+        color: #1d1d1f;
+        box-shadow: 0 1px 3px #0002;
+      }
+      label:has(:focus-visible) {
+        outline: 2px solid #1558b4;
+      }
+      label input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        cursor: pointer;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: right;
+        width: 100%;
+        max-width: 780px;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        border-bottom: 1px solid #e5e6e8;
+        padding: 12px 8px;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      thead {
+        font-size: 14px;
+        color: #545860;
+      }
+      tbody td:last-child {
+        font-weight: 700;
+      }
+      ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      li {
+        padding: 18px 0;
+        border-top: 1px solid #eceef1;
+      }
+      li > a {
+        font-weight: 650;
+      }
+      li p {
+        margin: 4px 0 0;
+      }
+      details {
+        margin-top: 18px;
+      }
+      summary {
+        cursor: pointer;
+        min-height: 44px;
+        font-weight: 700;
+        color: #1558b4;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      video {
+        max-width: 850px;
+        margin: 16px 0;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+      }
+      .links a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      #compare {
+        padding-top: 14px;
+      }
+      #measured {
+        font-weight: 650;
+        color: #1d1d1f;
+      }
+      #compare .pair:not(.mobile) {
+        max-width: none;
+      }
+      footer {
+        font-size: 14px;
+        color: #525761;
+        margin-top: 28px;
+      }
+      @media (max-width: 670px) {
+        main {
+          padding-top: 28px;
+        }
+        header div,
+        main {
+          width: 90%;
+        }
+        header b,
+        header a {
+          font-size: 13px;
+        }
+        header a {
+          padding: 12px;
+        }
+        section {
+          padding: 26px 0;
+        }
+        .pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .mobile {
+          max-width: 375px;
+        }
+        label {
+          font-size: 14px;
+          padding: 11px 12px;
+        }
+        td,
+        th {
+          padding: 10px 3px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><b>CARTIFY 셀러센터</b><a href="../seller/?v=list-1231#orders">주문 관리 열기 ↗</a></div>
+    </header>
+    <main>
+      <h1>페이지 이동은 한 줄로,<br />주문 정보는 한눈에</h1>
+      <p>
+        왼쪽 메뉴용 너비 규칙이 표 아래의 모든 이동 버튼까지 덮었다. 메뉴에만 이 규칙을 적용하고
+        주문·발송·상품·재고 목록에서 같은 이동 방식을 쓰도록 고쳤다.
+      </p>
+      <section id="compare">
+        <fieldset aria-label="비교할 화면 너비">
+          <label><input type="radio" name="width" value="1280" checked />PC 1280</label
+          ><label><input type="radio" name="width" value="375" />모바일 375</label
+          ><label><input type="radio" name="width" value="320" />320px</label>
+        </fieldset>
+        <p id="measured" role="status">버튼 5개와 입력칸이 차지하던 286px가 53px로 줄었다.</p>
+        <div class="pair" id="pairs">
+          <figure>
+            <figcaption><b>수정 전</b>　메뉴 규칙이 섞인 상태</figcaption>
+            <a href="before-1280.png"
+              ><img alt="수정 전 주문 목록과 여섯 줄로 늘어난 페이지 이동" src="before-1280.png"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption><b>수정 후</b>　현재 범위와 번호 선택</figcaption>
+            <a href="after-1280.png"
+              ><img alt="수정한 주문 목록과 한 줄의 번호 버튼" src="after-1280.png"
+            /></a>
+          </figure>
+        </div>
+        <p>
+          <small>같은 주문 9건 중 1~8번째를 표시한 첫 페이지의 맨 아래다. 캡처를 누르면 원본이 열린다.</small>
+        </p>
+      </section>
+      <section>
+        <h2>얼마나 달라졌나</h2>
+        <table aria-label="주문 관리의 페이지 이동 영역 높이">
+          <thead>
+            <tr>
+              <th scope="col">화면 폭</th>
+              <th scope="col">수정 전</th>
+              <th scope="col">수정 후</th>
+              <th scope="col">줄어든 높이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1728px</th>
+              <td>286px</td>
+              <td>53px</td>
+              <td>233px</td>
+            </tr>
+            <tr>
+              <th scope="row">1280px</th>
+              <td>286px</td>
+              <td>53px</td>
+              <td>233px</td>
+            </tr>
+            <tr>
+              <th scope="row">375px</th>
+              <td>286px</td>
+              <td>57px</td>
+              <td>229px</td>
+            </tr>
+            <tr>
+              <th scope="row">320px</th>
+              <td>286px</td>
+              <td>85px</td>
+              <td>201px</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>모바일에서는 가로로 밀던 동작을 없앴다</h3>
+        <p>
+          375px 화면에서 주문 표는 321px 자리에 592px로 그려졌다. 오른쪽 처리 열을 본 뒤 다음 쪽을 누르면
+          주문번호 ST-1031이 왼쪽으로 192px 벗어났다. 수정 후에는 같은 번호가 왼쪽에서 67px 지점에 보이고 처리
+          버튼도 화면 안에 남는다.
+        </p>
+        <p>
+          대신 주문 정보를 세로로 배치하면서 375px에서 첫 페이지 전체 높이는 1,793px에서 1,979px로 늘었다.
+          숫자는 Chrome에서 잰 CSS 픽셀이다. 업무 시간 단축이나 전환율은 측정하지 않았다.
+        </p>
+        <div class="links">
+          <a href="second-page-375.png">2쪽의 첫 주문 보기</a><a href="measurements.json">전후 측정 원본</a
+          ><a href="checks.json">38개 화면 조건 결과</a>
+        </div>
+      </section>
+      <section>
+        <h2>두 시안 중 번호형을 고른 이유</h2>
+        <p>
+          첫 시안은 버튼 너비만 고쳤다. PC에서는 56px로 작아졌지만 320px에서 마지막 버튼이 둘째 줄로 내려갔다.
+          두 번째 시안은 한 줄에 들어갔지만 320px에서 전체 건수가 빠졌다. 최종 화면은 전체 건수를 버튼 위로
+          옮겨 둘 다 남겼다.
+        </p>
+        <div class="pair mobile">
+          <figure>
+            <figcaption><b>입력식 시안</b>　320px</figcaption>
+            <a href="A-320.png"
+              ><img loading="lazy" src="A-320.png" alt="마지막 쪽 버튼이 아래 줄에 따로 놓인 첫 시안"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption><b>번호형 시안</b>　320px</figcaption>
+            <a href="B-320.png"
+              ><img loading="lazy" src="B-320.png" alt="버튼은 맞았지만 전체 건수가 빠진 두 번째 시안"
+            /></a>
+          </figure>
+        </div>
+        <div class="links">
+          <a href="after-320.png">320px 최종 화면</a><a href="A-375.png">375px 입력식</a
+          ><a href="B-375.png">375px 번호형</a><a href="A-1280.png">PC 입력식</a
+          ><a href="B-1280.png">PC 번호형</a>
+        </div>
+        <small
+          >두 정지 시안을 서로 다른 순서로 검토한 두 평가 모두 번호형을 택했다. 내부 비교이며 실제 셀러 대상
+          선호 조사는 진행하지 않았다.</small
+        >
+      </section>
+      <section>
+        <h2>주문을 잘못 선택하지 않도록</h2>
+        <p>
+          현재 번호를 다시 누르면 선택이 남는다. 페이지·검색어·주문 상태가 바뀌면 선택을 해제한다. 상태 탭
+          사이에는 검색어가 유지된다. 상품 등록을 취소하면 보던 검색 결과와 페이지로 돌아온다.
+        </p>
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster="after-1280.png"
+          aria-label="주문 페이지 이동과 선택, 코트 검색과 발송 대기 필터 시연. 소리 없음"
+          src="demo.mp4"
+        ></video>
+        <div class="links">
+          <a href="selected.png">선택한 주문 4건</a><a href="empty.png">검색 결과 없음</a
+          ><a href="invalid-jump.png">번호 범위 오류</a><a href="demo.mp4">영상 파일</a>
+        </div>
+        <h3>페이지가 많을 때의 동작</h3>
+        <p>
+          1쪽만 있으면 이동기를 숨긴다. 2~3쪽에는 번호를 바로 누른다. 4쪽부터는 직접 입력과 이전·다음을
+          제공한다. 공간이 충분한 경우 처음·끝 버튼도 표시한다. 작은 화면에서는 첫 번호나 마지막 번호를 입력해
+          양끝으로 갈 수 있다.
+        </p>
+        <table aria-label="합성 데이터로 확인한 네 목록">
+          <thead>
+            <tr>
+              <th scope="col">목록</th>
+              <th scope="col">첫 화면</th>
+              <th scope="col">PC</th>
+              <th scope="col">휴대폰</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">주문</th>
+              <td><a href="start-orders.png">보기</a></td>
+              <td><a href="jump-orders-1280.png">PC</a></td>
+              <td><a href="jump-orders-375.png">모바일</a></td>
+            </tr>
+            <tr>
+              <th scope="row">발송</th>
+              <td><a href="start-shipping.png">보기</a></td>
+              <td><a href="jump-shipping-1280.png">PC</a></td>
+              <td><a href="jump-shipping-375.png">모바일</a></td>
+            </tr>
+            <tr>
+              <th scope="row">상품</th>
+              <td><a href="start-products.png">보기</a></td>
+              <td><a href="jump-products-1280.png">PC</a></td>
+              <td><a href="jump-products-375.png">모바일</a></td>
+            </tr>
+            <tr>
+              <th scope="row">재고</th>
+              <td><a href="start-stock.png">보기</a></td>
+              <td><a href="jump-stock-1280.png">PC</a></td>
+              <td><a href="jump-stock-375.png">모바일</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <small
+            >셀러센터 <a href="start-home.png">홈의 최근 주문</a>도 같은 방식으로 바꿨다. 합성 주문 40건과
+            상품 33건은 별도 브라우저에서만 만들었다. 공개 시안의 기본 데이터는 그대로다.</small
+          >
+        </p>
+      </section>
+      <section>
+        <h2>참고한 화면과 채택한 기준</h2>
+        <p>
+          카티파이의 <a href="../?path=/story/solo-pager--case-0&amp;v=0da4602">기존 페이지 이동 시안</a>과
+          <a href="../captures/8c9aa715fa3da83.png">기존 비교판의 주문 관리 사례</a>에서 출발했다. 아래의
+          숫자와 적용 방식에는 카티파이에서 결정한 값도 포함되어 있다.
+        </p>
+        <ul>
+          <li>
+            <a href="https://www.krds.go.kr/html/site/component/component_03_06.html">KRDS 페이지네이션</a>
+            <p>
+              현재 위치, 전체 분량, 양끝으로 이동할 방법을 함께 제공한다. 번호와 전체 건수를 함께 표기했다.
+              20건 이내는 한 화면도 고려하라는 지침이 있다. 모바일에서 첫 8건만으로 두 화면을 넘어서 기존
+              페이지 단위는 유지했다.
+            </p>
+          </li>
+          <li>
+            <a href="https://design.11stcorp.com/components/pagination/">11번가 디자인 시스템</a>
+            <p>
+              번호 너비 40px, 높이 44px, 전후 아이콘 너비 60px를 구별한다. PC 번호 너비 40px를 참고했다.
+              모바일에서는 320px에 세 번호와 앞뒤 버튼이 함께 들어가도록 모두 44px로 맞췄다.
+            </p>
+          </li>
+          <li>
+            <a href="https://woocommerce.com/document/managing-orders/overview-and-bulk-management/"
+              >WooCommerce 주문 관리</a
+            >
+            <p>
+              검색, 상태 필터, 일괄 처리와 긴 주문 목록의 직접 이동을 한곳에서 다룬다. 검색어를 상태 탭에
+              유지한다. 4쪽부터 번호 입력을 제공하고 대량 확인은 현재 보이는 신규 주문으로 제한했다.
+            </p>
+          </li>
+        </ul>
+        <details>
+          <summary>추가로 비교한 여섯 가지 화면</summary>
+          <ul>
+            <li>
+              <a href="https://seed-design.pages.dev/components/pagination">SEED 페이지 이동 예시</a>
+              <p>
+                표의 범위와 현재 페이지를 구별해 볼 수 있다. 상단의 검색 결과 수와 하단의 현재 범위를
+                구분했다. 공개 컴포넌트 사례로만 참고했다.
+              </p>
+            </li>
+            <li>
+              <a href="https://github.com/vercel/next.js/issues">GitHub 이슈 목록</a>
+              <p>
+                실제 긴 이슈 목록에서 현재 번호와 전후 이동을 함께 제공한다. 두세 쪽은 번호를 바로 선택한다.
+                페이지가 늘어날 때 생략 부호와 연속 번호를 늘어놓으면 좁은 화면에서 불리해 직접 입력을 택했다.
+              </p>
+            </li>
+            <li>
+              <a href="https://design-system.service.gov.uk/components/pagination/">GOV.UK Pagination</a>
+              <p>
+                이전·다음과 현재 번호를 보조 기술로 읽을 수 있게 구성한다. 페이지 번호에 현재 상태를 표시하고
+                화살표에 한국어 이름을 붙였다. 첫 쪽과 마지막 쪽에서는 더 갈 수 없는 방향을 비활성화한다.
+              </p>
+            </li>
+            <li>
+              <a href="https://designsystem.digital.gov/components/pagination/">USWDS Pagination</a>
+              <p>
+                긴 목록의 시작·중간·끝 상태를 구분한다. 첫 쪽, 중간 쪽, 마지막 쪽과 잘못된 번호를 나눠
+                검사했다.
+              </p>
+            </li>
+            <li>
+              <a href="https://mui.com/material-ui/react-pagination/">MUI Pagination</a>
+              <p>
+                현재 페이지와 직접 선택 가능한 번호를 보여 준다. 한 쪽이면 이동기를 숨기고 두세 쪽은 현재
+                번호에만 진한 배경을 쓴다.
+              </p>
+            </li>
+            <li>
+              <a href="https://ant.design/components/pagination">Ant Design Pagination</a>
+              <p>
+                숫자 탐색과 긴 목록의 입력 이동을 서로 다른 사용 사례로 제공한다. 기존 CARTIFY 입력 부품을 긴
+                목록에 재사용하고 입력 범위를 벗어나면 안내를 표시한다.
+              </p>
+            </li>
+          </ul>
+        </details>
+        <h3>GitHub에 공개된 디자인 스킬</h3>
+        <p>검토에 사용한 파일의 버전과 참고한 줄을 연결했다. 스킬별로 어떤 부분을 점검했는지 함께 적었다.</p>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/vercel-labs/agent-skills/blob/53b6e3ddf96b3fa83af97b1783ed805b582ad3a7/skills/web-design-guidelines/SKILL.md"
+              >Vercel Web Design Guidelines</a
+            >
+            ·
+            <a
+              href="https://github.com/vercel-labs/web-interface-guidelines/blob/4ecfb9fb8d1d3b7009674869b3aaee2f904042e1/command.md#L14-L44"
+              >키보드와 포커스</a
+            >
+            <p>
+              기본 버튼을 사용하고 현재 번호에 aria-current를 지정했다. Enter로 이동한 뒤 목록 시작에 초점이
+              가며 고정 헤더에 덮이지 않는지 확인했다.
+            </p>
+          </li>
+          <li>
+            <a
+              href="https://github.com/pbakaus/impeccable/blob/fbefe10e800c26250ae227b7b7bc1ac62be02111/.github/skills/impeccable/SKILL.md"
+              >Impeccable</a
+            >
+            ·
+            <a
+              href="https://github.com/pbakaus/impeccable/blob/0547d2f5e07a4dab767377069113ec6f2c2d9c56/skill/reference/audit.md#L46-L63"
+              >반응형 점검</a
+            >
+            <p>
+              전체 문서와 표 안의 가로 넘침을 따로 측정했다. 전체 문서 폭만 검사할 때 빠졌던 271px의 내부
+              스크롤을 발견했다.
+            </p>
+          </li>
+          <li>
+            <a
+              href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/435d25c34b0667df8b62fd31f18866adf9fd948a/.claude/skills/ui-ux-pro-max/SKILL.md#L22-L26"
+              >UI UX Pro Max</a
+            >
+            ·
+            <a
+              href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/f76d1653d7467fc11fb9d9d79295a421c92ab958/src/ui-ux-pro-max/data/ux-guidelines.csv#L23-L25"
+              >터치 간격</a
+            >
+            <p>
+              작은 화면에서 이동 버튼을 최소 44×44px, 간격을 8px로 정했다. 이는 카티파이에서 선택한 목표다.
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+                >WCAG 2.2의 2.5.8</a
+              >은 24×24 CSS px을 기준으로 하며 예외가 있다.
+            </p>
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/skills/blob/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design/SKILL.md#L37-L44"
+              >Anthropic Frontend Design</a
+            >
+            <p>
+              기존 표의 구분선으로 주문을 나누고 금액을 강조했다. 세로 목록에서도 같은 주문의 번호·상태·처리를
+              붙여 읽을 수 있다.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>확인 결과</h2>
+        <p>
+          셀러센터와 고객 스토어를 여러 화면 크기에서 연 239개 조건에서 이미지 누락과 문서 가로 넘침 등 검사
+          항목이 모두 통과했다. 이 가운데 60개 조건의 axe 자동 검사에서 위반 항목은 0건이었다. 네 목록을
+          별도로 검사한 38개 조건에서도 이동 버튼은 한 줄을 유지했다.
+        </p>
+        <p>
+          첫 검사에서 주문 페이지 번호를 보조 기술이 다르게 읽을 수 있다는 경고가 PC와 모바일에서 한 건씩
+          나왔다. 번호와 ‘페이지’ 사이를 띄운 뒤 같은 검사로 확인했다. 자동 검사에 포함되지 않는 실제 스크린
+          리더 사용성은 별도 검증 대상이다.
+        </p>
+      </section>
+      <footer>
+        2026년 12월 31일 · 공개 웹 시안 · 합성 데이터 · Chrome 데스크톱과 모바일 크기 및 터치 에뮬레이션. 실물
+        휴대폰이나 운영 주문으로 확인한 결과는 포함하지 않는다.
+      </footer>
+    </main>
+    <script>
+      const group = document.getElementById('pairs')
+      function change(w) {
+        group.classList.toggle('mobile', w !== '1280')
+        const links = group.querySelectorAll('a')
+        ;['before', 'after'].forEach((prefix, i) => {
+          const file = prefix + '-' + w + '.png'
+          links[i].href = file
+          links[i].querySelector('img').src = file
+        })
+        document.getElementById('measured').textContent = {
+          1280: 'PC에서 페이지 이동 영역의 높이가 286px에서 53px로 줄었다.',
+          375: '화면 폭 375px에서 이동 영역은 286px에서 57px로 줄었다.',
+          320: '320px에서는 건수를 위로 옮겨 전체 85px에 버튼 한 줄을 유지했다.',
+        }[w]
+      }
+      document
+        .querySelectorAll('input[name=width]')
+        .forEach((el) => el.addEventListener('change', () => change(el.value)))
+      if (matchMedia('(max-width:670px)').matches) document.querySelector('input[value="375"]').checked = true
+      change(document.querySelector('input:checked').value)
+    </script>
+  </body>
+</html>
