@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>셀러센터와 스토어 사용성 검수 · CARTIFY</title>
+    <link rel="stylesheet" href="review.css" />
+    <script defer src="evidence.js"></script>
+    <script defer src="review.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#compare">화면 비교로 이동</a>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="./"
+          ><svg aria-hidden="true" width="24" height="28" viewBox="0 0 24 28">
+            <path d="M3 7H21L23 25Q23 27 21 27H3Q1 27 1 25Z" fill="#F14F11" />
+            <path d="M7 8V7a5 5 0 0 1 10 0v1" fill="none" stroke="#F14F11" stroke-width="2.5" />
+            <path d="M16 14a5 5 0 1 0 0 7" fill="none" stroke="white" stroke-width="3" /></svg
+          >CARTIFY</a
+        >
+        <nav aria-label="실제 화면">
+          <a href="../seller/?v=ux31#home">셀러센터 ↗</a><a href="../store/?v=ux31#home">고객 스토어 ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>셀러센터와 스토어 UX 검수</h1>
+          <p>화면 73개와 사용 중 달라지는 상황 14가지를 수정 전후로 비교하세요.</p>
+        </div>
+        <nav aria-label="보고서 목차">
+          <a href="#movies">시연 영상</a><a href="#method">측정 결과</a><a href="#sources">참고 자료</a>
+        </nav>
+      </div>
+      <section id="compare" aria-label="화면 비교">
+        <div class="groups" aria-label="비교 범위" role="group">
+          <button data-tab="flow">주요 상황 <span>14</span></button>
+          <button data-tab="seller">셀러센터 <span>33</span></button>
+          <button data-tab="store">고객 스토어 <span>40</span></button>
+        </div>
+        <div class="tools">
+          <div class="jump">
+            <button id="prev" aria-label="이전 화면">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M13 3 6 10 13 17" />
+              </svg>
+            </button>
+            <select id="choose" aria-label="비교할 화면 선택"></select>
+            <button id="next" aria-label="다음 화면">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M7 3 14 10 7 17" />
+              </svg>
+            </button>
+          </div>
+          <div class="sizes" role="group" aria-label="캡처 너비">
+            <button data-width="320">320</button><button data-width="375">375</button
+            ><button data-width="1280">PC 1280</button>
+          </div>
+        </div>
+        <div class="strip">
+          <p id="summary" aria-live="polite"></p>
+          <a id="open" target="_blank" rel="noopener">해당 메뉴 열기 ↗</a>
+        </div>
+        <div class="mode" role="group" aria-label="비교 방식">
+          <button data-mode="both" aria-pressed="true">나란히</button>
+          <button data-mode="old" aria-pressed="false">수정 전만</button>
+          <button data-mode="new" aria-pressed="false">수정 후만</button>
+        </div>
+        <div class="canvas" data-mode="both">
+          <figure>
+            <figcaption>
+              <b>수정 전</b
+              ><a id="oldLink" target="_blank" rel="noopener" aria-label="확대 ↗ 수정 전 화면">확대 ↗</a>
+            </figcaption>
+            <a id="oldPhoto" target="_blank" rel="noopener"><img id="before" alt="수정 전" /></a>
+          </figure>
+          <figure>
+            <figcaption>
+              <b>수정 후</b
+              ><a id="newLink" target="_blank" rel="noopener" aria-label="확대 ↗ 수정 후 화면">확대 ↗</a>
+            </figcaption>
+            <a id="newPhoto" target="_blank" rel="noopener"><img id="after" alt="수정 후" /></a>
+          </figure>
+        </div>
+        <div id="context"></div>
+        <p class="links" id="ref"></p>
+      </section>
+      <section id="movies">
+        <h2>직접 실행한 화면</h2>
+        <p>합성 주문과 판매 정보를 사용한 브라우저 시연입니다. 실제 승인이나 출고는 발생하지 않습니다.</p>
+        <div class="films">
+          <figure>
+            <video
+              playsinline
+              controls
+              muted
+              preload="metadata"
+              src="merchant-flow.mp4"
+              aria-label="상품 작성 도중 이탈과 입력 오류를 처리하는 셀러센터 시연"
+            ></video>
+            <figcaption>셀러센터 · 상품 등록과 오류 수정</figcaption>
+          </figure>
+          <figure>
+            <video
+              playsinline
+              controls
+              muted
+              preload="metadata"
+              src="buying-journey.mp4"
+              aria-label="고객이 옵션 선택과 주문서에서 배송지 변경을 하는 시연"
+            ></video>
+            <figcaption>고객 스토어 · 상품 옵션과 배송지 변경</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="method">
+        <h2>어떻게 확인했나요?</h2>
+        <p>
+          수정 전 공개본 88dfc4b와 수정 후 빌드를 동일한 데이터로 비교했습니다. Chrome에서 너비
+          320·375·768·1024·1280·1440px로 각 73개 경로를 열었습니다. 홈 시안, 빈 화면, 오류 주소를 포함한 438개
+          조합입니다.
+        </p>
+        <table>
+          <caption>
+            조건에 해당하는 화면과 너비 조합 수
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">검사 항목</th>
+              <th scope="col">전</th>
+              <th scope="col">후</th>
+            </tr>
+          </thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p class="fine">
+          문구가 작은 입력칸은 일반 입력·선택·여러 줄 입력을 검사했습니다. 작은 조작 영역은 레이블 내부를
+          제외한 버튼, 링크 등에서 검사한 후보입니다. 숫자는 개별 버튼 개수나 접근성 위반 건수가 아닙니다.
+          375px와 1280px의 146개 조합에는 axe 규칙을 실행했습니다. 실기기·화면 낭독기 전수 검증이나 실제
+          사용자 조사까지 포함하지 않습니다.
+        </p>
+        <h3>실행 결과</h3>
+        <p>
+          단위 테스트 91건과 브라우저 테스트 45개 묶음이 통과했습니다. 브라우저 테스트에는 두 비교판의 작동
+          확인이 포함됩니다. 같은 화면이 여러 검사에 들어가므로 화면 수와 합산하지 않았습니다.
+        </p>
+        <h3>셀러와 고객이 같은 상품을 볼 때</h3>
+        <ul>
+          <li>
+            셀러가 가격과 수량을 바꾸고 저장하기 전에는 고객 탭에 기존 값이 남습니다. 저장 후에는 그레이 S
+            옵션이 119,000원, 5개로 바뀝니다.
+          </li>
+          <li>
+            판매 수량 0개에서 주문이 차단되고, 3개로 바꾸면 판매를 재개합니다. 새 상품은 139,000원, 7개로
+            표시됐습니다.
+          </li>
+          <li>
+            고객이 주문한 뒤 셀러가 발송하고 고객 화면에서 배송 상태를 확인했습니다. 결제 실패 후 재시도, 부분
+            취소, 나눠 보내기와 반품은 합성 주문으로 확인했습니다.
+          </li>
+        </ul>
+        <p class="fine">
+          시안 데이터는 같은 브라우저의 저장 공간에서 두 화면이 공유합니다. 다른 기기나 운영 서버로 전송되지
+          않습니다. 화면에서 열어 보는 실제 값은 저장된 진행 상태에 따라 캡처와 달라질 수 있습니다.
+        </p>
+        <details>
+          <summary>검색과 편집 이탈 시안 비교</summary>
+          <p>
+            설계 단계에서 두 안을 순서를 바꿔 검토했습니다. 375px에서 검색 결과가 없을 때 필터를 걷어 내면
+            복구 동작이 약 100px 위로 옵니다. 필터 선택 때문에 0건이 됐다면 선택 해제를 유지합니다. 편집 화면
+            이탈은 하단에 패널을 더하는 대신 작업을 이어 갈지 확인하는 대화창으로 구성했습니다.
+          </p>
+          <p class="fine">
+            아래는 배치를 고르기 위한 정적 시안입니다. 최종 동작은 위의 화면 비교와 시연 영상에서 확인할 수
+            있습니다.
+          </p>
+          <div id="variants"></div>
+        </details>
+      </section>
+      <section id="sources">
+        <h2>참고 자료와 적용 근거</h2>
+        <p>
+          외부 사례의 원문과 GitHub 공개 스킬의 검토 버전을 연결했습니다. 각 설명은 카티파이에서 내린
+          결정입니다.
+        </p>
+        <div id="reading"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="../list-ux/">지난 주문 목록 검수 보기 ↗</a><a href="#compare">화면 비교로 돌아가기 ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
