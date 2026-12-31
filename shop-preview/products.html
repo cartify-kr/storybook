@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>상품 관리와 고객 화면 · CARTIFY</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          'Apple SD Gothic Neo',
+          'Malgun Gothic',
+          system-ui,
+          sans-serif;
+        color: #1d1d1f;
+        background: #e9eaed;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(360px, 26vw, 420px);
+        gap: 1px;
+      }
+      section {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-width: 0;
+        min-height: 0;
+        background: white;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 22px;
+        min-height: 48px;
+        color: white;
+        background: #242426;
+        font-size: 14px;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font-size: 14px;
+        letter-spacing: -0.25px;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      h1::before {
+        content: '';
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background: #ff7138;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        gap: 5px;
+        letter-spacing: -0.15px;
+        color: #eeeff1;
+        text-decoration: none;
+        font: inherit;
+      }
+      header a:first-of-type {
+        margin-left: auto;
+      }
+      header a:last-child::after {
+        content: '↗';
+        font-size: 16px;
+      }
+      header a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+      header a:focus-visible {
+        outline: 2px solid #ffa584;
+        outline-offset: 1px;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        min-height: 0;
+      }
+      nav {
+        display: none;
+      }
+      @media (max-width: 1099px) {
+        body {
+          height: 100dvh;
+          display: grid;
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        nav {
+          display: flex;
+          gap: 4px;
+          background: #242426;
+          padding: 6px 9px 0;
+        }
+        button {
+          flex: 1;
+          cursor: pointer;
+          background: none;
+          border: 0;
+          color: white;
+          font: inherit;
+          font-weight: 700;
+          border-radius: 9px 9px 0 0;
+          min-height: 44px;
+        }
+        button[aria-pressed='true'] {
+          background: white;
+          color: #242426;
+        }
+        button:focus-visible {
+          outline: 2px solid #ff7138;
+          outline-offset: -3px;
+        }
+        main {
+          height: 100%;
+          display: block;
+        }
+        section {
+          height: 100%;
+        }
+        section:not(.active) {
+          display: none;
+        }
+        header {
+          padding: 0 12px;
+          gap: 12px;
+          min-height: 40px;
+          background: white;
+          color: #242426;
+          font-size: 13px;
+          border-bottom: 1px solid #eee;
+        }
+        header a,
+        header a:hover {
+          color: #34353a;
+        }
+        h1,
+        h2 {
+          font-size: 13px;
+        }
+        h1::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="화면 전환">
+      <button type="button" aria-controls="seller-panel" aria-pressed="true">셀러센터</button>
+      <button type="button" aria-controls="store-panel" aria-pressed="false">고객 스토어</button>
+    </nav>
+    <main>
+      <section id="seller-panel" class="active">
+        <header>
+          <h1>상품 관리</h1>
+          <a href="../seller/#intake" target="_blank" rel="noopener">입점 신청</a
+          ><a href="../seller/#review" target="_blank" rel="noopener">입점 심사</a
+          ><a id="openSeller" href="../seller/#products" target="_blank" rel="noopener">새 창</a>
+        </header>
+        <iframe title="셀러센터" id="merchant"></iframe>
+      </section>
+      <section id="store-panel">
+        <header>
+          <h2>고객 화면</h2>
+          <a href="../store/#products" target="customer">전체 상품</a
+          ><a id="openBuyer" href="../store/" target="_blank" rel="noopener">새 창</a>
+        </header>
+        <iframe title="고객 스토어" id="buyer" name="customer" src="../store/#products"></iframe>
+      </section>
+    </main>
+    <script>
+      const panels = document.querySelectorAll('section')
+      const buttons = document.querySelectorAll('nav button')
+      function activate(index) {
+        buttons.forEach((b, i) => {
+          b.setAttribute('aria-pressed', String(index === i))
+          panels[i].classList.toggle('active', index === i)
+        })
+      }
+      buttons.forEach((b, i) => b.addEventListener('click', () => activate(i)))
+      const seller = document.querySelector('#merchant')
+      const buyer = document.querySelector('#buyer')
+      for (const [id, frame] of [
+        ['openSeller', seller],
+        ['openBuyer', buyer],
+      ]) {
+        document.getElementById(id).addEventListener('click', (e) => {
+          const url = new URL(frame.contentWindow.location.href)
+          if (url.origin === location.origin) {
+            url.searchParams.delete('paired')
+            e.currentTarget.href = url.href
+          }
+        })
+      }
+      let first = true
+      window.addEventListener('message', (e) => {
+        if (
+          e.origin !== location.origin ||
+          e.source !== seller.contentWindow ||
+          e.data?.type !== 'cartify-product'
+        )
+          return
+        const { id, mode } = e.data
+        if (!Number.isSafeInteger(id) || id <= 0) return
+        if (mode === 'initial' && !first) return
+        first = false
+        const hash = '#product/' + id
+        const current = buyer.contentWindow.location.hash
+        if (mode === 'edit' && /^#(cart|checkout|order)/.test(current)) return
+        if (hash !== current) buyer.src = '../store/' + hash
+        if (mode === 'focus') {
+          activate(1)
+          if (getComputedStyle(buttons[1]).display !== 'none' && buttons[1].offsetWidth) buttons[1].focus()
+        }
+      })
+      seller.src = '../seller/?paired=1#products'
+    </script>
+  </body>
+</html>
